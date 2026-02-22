@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShopSphere - Next Gen Shopping</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins', sans-serif;
+}
+
+body{
+    background:#f4f6f9;
+    color:#111;
+}
+
+/* NAVBAR */
+.navbar{
+    position:sticky;
+    top:0;
+    width:100%;
+    background:#111827;
+    padding:15px 40px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    z-index:1000;
+}
+
+.logo{
+    font-size:26px;
+    font-weight:700;
+    color:#00e0ff;
+}
+
+.search-bar{
+    flex:1;
+    margin:0 40px;
+    display:flex;
+}
+
+.search-bar input{
+    width:100%;
+    padding:12px;
+    border:none;
+    outline:none;
+    border-radius:5px 0 0 5px;
+}
+
+.search-bar button{
+    padding:12px 20px;
+    border:none;
+    background:#00e0ff;
+    color:#111;
+    font-weight:600;
+    cursor:pointer;
+    border-radius:0 5px 5px 0;
+}
+
+.nav-links a{
+    color:#fff;
+    margin-left:20px;
+    text-decoration:none;
+    font-size:14px;
+}
+
+
+/* BACK BUTTON */
+.back-btn{
+    display:inline-block;
+    margin:20px 40px;
+    padding:8px 18px;
+    background:#00ff99;
+    color:black;
+    border-radius:20px;
+    text-decoration:none;
+    font-weight:600;
+}
+
+.back-btn:hover{
+    background:#00cc77;
+}
+
+/* HERO */
+.hero{
+    height:80vh;
+    background:linear-gradient(135deg,#111827,#1f2937,#00e0ff);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+    color:#fff;
+    text-align:center;
+}
+
+.hero h1{
+    font-size:48px;
+    margin-bottom:20px;
+}
+
+.hero p{
+    max-width:600px;
+    margin-bottom:30px;
+}
+
+.hero button{
+    padding:14px 35px;
+    background:#fff;
+    border:none;
+    border-radius:30px;
+    font-weight:600;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.hero button:hover{
+    background:#00e0ff;
+}
+
+/* CATEGORY SECTION */
+.categories{
+    padding:60px 40px;
+}
+
+.categories h2{
+    margin-bottom:30px;
+}
+
+.category-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:20px;
+}
+
+.category-card{
+    background:#fff;
+    padding:30px;
+    border-radius:12px;
+    text-align:center;
+    box-shadow:0 5px 15px rgba(0,0,0,0.05);
+    transition:.3s;
+}
+
+.category-card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 10px 25px rgba(0,0,0,0.1);
+}
+
+/* PRODUCTS */
+.products{
+    padding:60px 40px;
+}
+
+.products h2{
+    margin-bottom:30px;
+}
+
+.product-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+}
+
+.product-card{
+    background:#fff;
+    padding:20px;
+    border-radius:12px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.05);
+    transition:.3s;
+}
+
+.product-card img{
+    width:100%;
+    height:180px;
+    object-fit:cover;
+    border-radius:10px;
+}
+
+.product-card h4{
+    margin:15px 0 10px;
+}
+
+.price{
+    color:#00b894;
+    font-weight:600;
+}
+
+.product-card button{
+    margin-top:10px;
+    padding:8px 15px;
+    border:none;
+    background:#111827;
+    color:#fff;
+    border-radius:20px;
+    cursor:pointer;
+}
+
+.product-card:hover{
+    transform:translateY(-5px);
+}
+
+/* DEAL BANNER */
+.deal{
+    background:#111827;
+    color:#fff;
+    text-align:center;
+    padding:50px 20px;
+}
+
+.deal h2{
+    margin-bottom:15px;
+}
+
+/* FOOTER */
+footer{
+    background:#1f2937;
+    color:#ccc;
+    padding:40px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:20px;
+}
+
+footer h4{
+    margin-bottom:15px;
+    color:#fff;
+}
+
+footer a{
+    display:block;
+    text-decoration:none;
+    color:#ccc;
+    margin-bottom:8px;
+    font-size:14px;
+}
+
+footer a:hover{
+    color:#00e0ff;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+    .navbar{
+        flex-direction:column;
+    }
+    .search-bar{
+        margin:15px 0;
+        width:100%;
+    }
+    .hero h1{
+        font-size:32px;
+    }
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div class="logo">ShopSphere</div>
+    <div class="search-bar">
+        <input type="text" placeholder="Search for products...">
+        <button>Search</button>
+    </div>
+    <div class="nav-links">
+        <a href="accountdetails.html">Account</a>
+        <a href="order.html">Orders</a>
+        <a href="cart.html">Cart</a>
+    </div>
+</div>
+
+
+<!-- BACK BUTTON -->
+<a href="frontpage.html" class="back-btn">← Back</a>
+
+<!-- PRODUCTS -->
+<section class="products">
+    <h2> <a href="amazon2.html"></a> Fashion</h2>
+    <div class="product-grid">
+
+         <div class="product-card">
+            <img src="https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcSFBT4vjH_bvXJsQcxgNdtwwYODjU_XEmHcTfSKlnlZIxKy0vTnhPyMpsIDe0WXJiiO4ywLft218D9-vFhSKT2QW7Vf-z3kCYXSpmef2ORMN7TE2Bc4Tp8bjwPdE8FsSiWvu1xA02vI8Q&usqp=CAc">
+            <h4>Neck Zip T-Shirt for Men's</h4>
+            <div class="price">$13.99</div>
+            <button>Add to Cart</button>
+        </div>
+
+        <div class="product-card">
+            <img src="https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcQYIlQ3HgCVVZHwOTaZ4OfGO_jCMvc9u6SZGQy6R2R5y0-Pdb_csOUDC9qNdkvE0WDz7qh5stTO4XSGfZISjwMHTgffapKNUKEMXBOeLDs">
+            <h4>Straight Fit Jeans</h4>
+            <div class="price">$45.99</div>
+            <button>Add to Cart</button>
+        </div>
+
+         <div class="product-card">
+            <img src="https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcRNWC6IeIbrLuhJIJcsFY_d_C49cCSiyykLSDrmZs96Z9c1Ud-ADo4wm9uW3Xb1ahDTEDopLOBfw8DYus2Lcg1ZU_tF84IioVc0oPX6_tT47tWL8Ux5aYMShliSbk2RS0pdwvPfmUY&usqp=CAc">
+            <h4>Stylish Shirt</h4>
+            <div class="price">$12.99</div>
+            <button>Add to Cart</button>
+        </div>
+
+         <div class="product-card">
+            <img src="https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcTx4FB2JzQrC5aLUVZ_DtP1Y3M2hLPZojOYAw2cs6JO5lf-rFMfSCOmN_G70H6Gto5BXozPY7Gs5BdEZFXeMKvSeLfU2ZQWT2WRHoq56TTZWrApEUNCmNjX">
+            <h4>Mens Baggy Jeans</h4>
+            <div class="price">$79.99</div>
+            <button>Add to Cart</button>
+        </div>
+
+         <div class="product-card">
+            <img src="https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcRfWm-A-kC1D0C_nM7A6SBdEnYc8PEDG8qVR0bR7urS1_cSs2rIJjJ6t28-Tya8XjYRlgEDyH9s0Bf0_yUaX1KmuftYgxhCzVR6MiFSrHwD0SimnAIb7bRRJMmtTpdPeARaEtNsk6jQ&usqp=CAc">
+            <h4>V neck T-Shirt</h4>
+            <div class="price">$89.99</div>
+            <button>Add to Cart</button>
+        </div>
+
+         <div class="product-card">
+            <img src="https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcSYMZJbGYvTrJSlf_l9C1YwtwdigPgT7AdiAvQn3k6dsRYkHIG7c9l1Qjr7choBWlwaWdtHhHJCP1NhE8-IcZiZwADMCdRsHR-TN_bEicRyzYddYqi1YE8s_yctVLo4FFRM3OvpAAcD9WM&usqp=CAc">
+            <h4>Red satin slip</h4>
+            <div class="price">$15.99</div>
+            <button>Add to Cart</button>
+        </div>
+
+         <div class="product-card">
+            <img src="https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcR8Ccm6HLvhR_AxsXVh_k1GoukFUyZgpkB3ROulyfZRrvAgDHWCERK70Jy3SLDa89ACpCP5bTrA6ZVxwYUq_I2TTg0VDa5y9c0h7K4ekj3i-Hbgkxb8G-s&usqp=CAc">
+            <h4>Peter pan collar dress</h4>
+            <div class="price">$16.99</div>
+            <button>Add to Cart</button>
+        </div>
+
+         <div class="product-card">
+            <img src="https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcTpo_8zAuxEmTF2u14TC3aMI6z6Ap3vnzIh1qsnX2wxBF9C7gZ_A2oJBAKaYsv-dgu-OrQ4NIS_eCgCfH_2Yo9lrEaS8EYnO7cZwJgWpNk3GqA7nWO5EiIv&usqp=CAc">
+            <h4>Lavender net dress</h4>
+            <div class="price">$26.99</div>
+            <button>Add to Cart</button>
+        </div>
+
+         <div class="product-card">
+            <img src="https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcQsv7GF7Tr5S61bmQpRXbjdOAG_RZyUOq6XNejw6hGFc0-HRXItsYo1VJLdYDAd5oKnwOmhYgG-gQDaGJQZ7Qcf5c1UGEoH-GeU4DsE4-IekShKVXYqKKvD_Q&usqp=CAc">
+            <h4>Royal Radiance Anarkali</h4>
+            <div class="price">$25.99</div>
+            <button>Add to Cart</button>
+        </div>
+
+         <div class="product-card">
+            <img src="https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcTLTQ5rWjYV-zE39aLWZdS8A3P-afDkwD-3y6X7pV4kivMdzuoRv1t9qK1FeyxR9tFU6lctmjJQHrXFrzI5OrvS4igiosMZfd7woRdtgYIAW8Uuk_52CvUqW8BfTBZ0NUVk79mcPow&usqp=CAc">
+            <h4>Nike mens shoe</h4>
+            <div class="price">$19.99</div>
+            <button>Add to Cart</button>
+        </div>
+
+        <div class="product-card">
+            <img src="https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcSzKZLtrWvZVz3iMfXspqTtAF3ZVnOAt_CkutrncZaipBnbKVHqxT03IEmSM1Cdq1BfY90A3FMwedP3_iLUqYggeMP27-aoG0VBSx2rZPyM&usqp=CAc">
+            <h4>Ravdi sneakers for mens</h4>
+            <div class="price">$89.99</div>
+            <button>Add to Cart</button>
+        </div>
+       
+
+        <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1616663308968-58162d332720?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8c2hvZXMlMjBmb3IlMjBtZW5zfGVufDB8fDB8fHww">
+            <h4>Soe for mens</h4>
+            <div class="price">$39.99</div>
+            <button>Add to Cart</button>
+        </div>
+       
+
+        <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1662724174411-06358407f6c1?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8ZmFzaGlvbiUyMHdhdGNoZXN8ZW58MHx8MHx8fDA%3D">
+            <h4>Watches for mens</h4>
+            <div class="price">$29.99</div>
+            <button>Add to Cart</button>
+        </div>
+       
+
+        <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1615860756652-d1efbcb5d784?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OHx8ZmFzaGlvbiUyMHdhdGNoZXMlMjBmb3IlMjB3b21lbnxlbnwwfHwwfHx8MA%3D%3D">
+            <h4>Watches for women</h4>
+            <div class="price">$36.99</div>
+            <button>Add to Cart</button>
+        </div>
+       
+       
+        
+    </div>
+</section>
+
+<!-- DEAL SECTION -->
+<section class="deal">
+    <h2>🔥 Today’s Mega Deal</h2>
+    <p>Up to 50% OFF on selected electronics. Limited time offer!</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+   
+   <center> <div>
+        <h4>Support</h4>
+        <a href="help.html">Help Center</a>
+        <a href="return.html">Returns</a>
+        <a href="ship.html">Shipping</a>
+    </div></center>
+    
+</footer>
+
+
+</body>
+</html>

@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ShopShetty - Return Request</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+    color:white;
+}
+
+/* NAVBAR */
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 40px;
+    background:#111;
+}
+
+.logo{
+    font-size:22px;
+    font-weight:bold;
+    color:#00ff99;
+}
+
+.nav-links a{
+    color:white;
+    text-decoration:none;
+    margin-left:25px;
+}
+
+.nav-links a:hover{
+    color:#00ff99;
+}
+
+/* BACK BUTTON */
+.back-btn{
+    display:inline-block;
+    margin:20px 40px;
+    padding:8px 18px;
+    background:#00ff99;
+    color:black;
+    border-radius:20px;
+    text-decoration:none;
+    font-weight:600;
+}
+
+.back-btn:hover{
+    background:#00cc77;
+}
+
+/* TITLE */
+.page-title{
+    text-align:center;
+    padding:20px;
+}
+
+.page-title h1{
+    font-size:30px;
+}
+
+/* CONTAINER */
+.return-container{
+    padding:30px 40px 60px;
+    display:flex;
+    justify-content:center;
+}
+
+.return-card{
+    background:#1c1c1c;
+    width:100%;
+    max-width:700px;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.5);
+}
+
+/* FORM */
+.form-group{
+    margin-bottom:20px;
+}
+
+.form-group label{
+    display:block;
+    margin-bottom:6px;
+    font-size:14px;
+    color:#bbb;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea{
+    width:100%;
+    padding:10px;
+    border:none;
+    border-radius:10px;
+    background:#2c2c2c;
+    color:white;
+}
+
+.form-group textarea{
+    resize:none;
+    height:100px;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus{
+    outline:2px solid #00ff99;
+}
+
+/* BUTTON */
+.submit-btn{
+    width:100%;
+    padding:12px;
+    background:#00ff99;
+    border:none;
+    border-radius:25px;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.submit-btn:hover{
+    background:#00cc77;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+    .return-container{
+        padding:20px;
+    }
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div class="logo">ShopShetty</div>
+    <div class="nav-links">
+        <a href="frontpage.html">Home</a>
+        <a href="order.html">Orders</a>
+        <a href="cart.html">Cart</a>
+     
+    </div>
+</div>
+
+<!-- BACK BUTTON -->
+<a href="order.html" class="back-btn">← Back to Orders</a>
+
+<div class="page-title">
+    <h1>Return / Refund Request</h1>
+</div>
+
+<div class="return-container">
+    <div class="return-card">
+
+        <form onsubmit="submitReturn(event)">
+
+            <div class="form-group">
+                <label>Select Order</label>
+                <select required>
+                    <option value="">-- Select Order --</option>
+                    <option>Order #SH123 - Wireless Headphones</option>
+                    <option>Order #SH12345 - Gaming Console</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Reason for Return</label>
+                <select required>
+                    <option value="">-- Select Reason --</option>
+                    <option>Damaged Product</option>
+                    <option>Wrong Item Delivered</option>
+                    <option>Product Not as Described</option>
+                    <option>Changed My Mind</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Additional Details</label>
+                <textarea placeholder="Explain your issue..."></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Refund Method</label>
+                <select required>
+                    <option>Original Payment Method</option>
+                    <option>Bank Transfer</option>
+                    <option>Store Credit</option>
+                </select>
+            </div>
+
+            <button type="submit" class="submit-btn">
+                Submit Return Request
+            </button>
+
+        </form>
+
+    </div>
+</div>
+
+<script>
+function submitReturn(event){
+    event.preventDefault();
+    alert("Your return request has been submitted successfully!");
+    window.location.href = "order.html";
+}
+</script>
+
+</body>
+</html>

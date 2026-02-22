@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ShopShetty - Payment</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+    color:white;
+}
+
+/* NAVBAR */
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 40px;
+    background:#111;
+}
+
+.logo{
+    font-size:22px;
+    font-weight:bold;
+    color:#00ff99;
+}
+
+.nav-links a{
+    color:white;
+    text-decoration:none;
+    margin-left:25px;
+}
+
+.nav-links a:hover{
+    color:#00ff99;
+}
+
+/* BACK BUTTON */
+.back-btn{
+    display:inline-block;
+    margin:20px 40px;
+    padding:8px 18px;
+    background:#00ff99;
+    color:black;
+    border-radius:20px;
+    text-decoration:none;
+    font-weight:600;
+}
+
+.back-btn:hover{
+    background:#00cc77;
+}
+
+/* TITLE */
+.page-title{
+    text-align:center;
+    padding:20px;
+}
+
+.page-title h1{
+    font-size:30px;
+}
+
+/* PAYMENT CONTAINER */
+.payment-container{
+    padding:20px 40px 60px;
+    display:grid;
+    grid-template-columns:2fr 1fr;
+    gap:30px;
+}
+
+/* PAYMENT FORM */
+.payment-form{
+    background:#1c1c1c;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.5);
+}
+
+.form-group{
+    margin-bottom:20px;
+}
+
+.form-group label{
+    display:block;
+    margin-bottom:6px;
+    font-size:14px;
+    color:#bbb;
+}
+
+.form-group input, 
+.form-group select{
+    width:100%;
+    padding:10px;
+    border:none;
+    border-radius:10px;
+    background:#2c2c2c;
+    color:white;
+}
+
+.form-group input:focus,
+.form-group select:focus{
+    outline:2px solid #00ff99;
+}
+
+/* ROW */
+.row{
+    display:flex;
+    gap:15px;
+}
+
+.row .form-group{
+    flex:1;
+}
+
+/* SUMMARY */
+.payment-summary{
+    background:#1c1c1c;
+    padding:25px;
+    border-radius:20px;
+    height:fit-content;
+    box-shadow:0 10px 25px rgba(0,0,0,0.5);
+}
+
+.payment-summary h2{
+    margin-bottom:20px;
+}
+
+.summary-row{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:15px;
+}
+
+.total{
+    font-size:20px;
+    font-weight:bold;
+    margin-top:15px;
+}
+
+/* BUTTON */
+.pay-btn{
+    width:100%;
+    margin-top:25px;
+    padding:12px;
+    background:#00ff99;
+    border:none;
+    border-radius:25px;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.pay-btn:hover{
+    background:#00cc77;
+}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+    .payment-container{
+        grid-template-columns:1fr;
+    }
+
+    .row{
+        flex-direction:column;
+    }
+}
+
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div class="logo">ShopShetty</div>
+    <div class="nav-links">
+        <a href="frontpage.html">Home</a>
+        <a href="order.html">Orders</a>
+        <a href="cart.html">Cart</a>
+    </div>
+</div>
+
+<!-- BACK BUTTON -->
+<a href="cart.html" class="back-btn">← Back to Cart</a>
+
+<div class="page-title">
+    <h1>Secure Payment</h1>
+</div>
+
+<div class="payment-container">
+
+    <!-- PAYMENT FORM -->
+    <div class="payment-form">
+        <form onsubmit="processPayment(event)">
+
+            <div class="form-group">
+                <label>Cardholder Name</label>
+                <input type="text" required>
+            </div>
+
+            <div class="form-group">
+                <label>Card Number</label>
+                <input type="text" maxlength="16" required>
+            </div>
+
+
+            </div>
+
+            <div class="form-group">
+                <label>Payment Method</label>
+                <select>
+                    <option>Credit Card</option>
+                    <option>Debit Card</option>
+                    <option>UPI</option>
+                    <option>Net Banking</option>
+                </select>
+            </div>
+
+            <button type="submit" class="pay-btn">Pay Now</button>
+
+        </form>
+    </div>
+
+    <!-- SUMMARY -->
+    <div class="payment-summary">
+        <h2>Order Summary</h2>
+
+        <div class="summary-row">
+            <span>Subtotal</span>
+            <span>118.97</span>
+        </div>
+
+        <div class="summary-row">
+            <span>Shipping</span>
+            <span>$5</span>
+        </div>
+
+        <div class="summary-row total">
+            <span>Total</span>
+            <span>$123.97</span>
+        </div>
+    </div>
+
+</div>
+
+<script>
+function processPayment(event){
+    event.preventDefault();
+    alert("Payment Successful! 🎉");
+    window.location.href = "frontpage.html";
+}
+</script>
+
+</body>
+</html>

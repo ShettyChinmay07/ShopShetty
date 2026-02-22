@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShopSphere - Next Gen Shopping</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins', sans-serif;
+}
+
+body{
+    background:#f4f6f9;
+    color:#111;
+}
+
+/* NAVBAR */
+.navbar{
+    position:sticky;
+    top:0;
+    width:100%;
+    background:#111827;
+    padding:15px 40px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    z-index:1000;
+}
+
+.logo{
+    font-size:26px;
+    font-weight:700;
+    color:#00e0ff;
+}
+
+.search-bar{
+    flex:1;
+    margin:0 40px;
+    display:flex;
+}
+
+.search-bar input{
+    width:100%;
+    padding:12px;
+    border:none;
+    outline:none;
+    border-radius:5px 0 0 5px;
+}
+
+.search-bar button{
+    padding:12px 20px;
+    border:none;
+    background:#00e0ff;
+    color:#111;
+    font-weight:600;
+    cursor:pointer;
+    border-radius:0 5px 5px 0;
+}
+
+.nav-links a{
+    color:#fff;
+    margin-left:20px;
+    text-decoration:none;
+    font-size:14px;
+}
+
+
+/* BACK BUTTON */
+.back-btn{
+    display:inline-block;
+    margin:20px 40px;
+    padding:8px 18px;
+    background:#00ff99;
+    color:black;
+    border-radius:20px;
+    text-decoration:none;
+    font-weight:600;
+}
+
+.back-btn:hover{
+    background:#00cc77;
+}
+
+/* HERO */
+.hero{
+    height:80vh;
+    background:linear-gradient(135deg,#111827,#1f2937,#00e0ff);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+    color:#fff;
+    text-align:center;
+}
+
+.hero h1{
+    font-size:48px;
+    margin-bottom:20px;
+}
+
+.hero p{
+    max-width:600px;
+    margin-bottom:30px;
+}
+
+.hero button{
+    padding:14px 35px;
+    background:#fff;
+    border:none;
+    border-radius:30px;
+    font-weight:600;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.hero button:hover{
+    background:#00e0ff;
+}
+
+/* CATEGORY SECTION */
+.categories{
+    padding:60px 40px;
+}
+
+.categories h2{
+    margin-bottom:30px;
+}
+
+.category-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:20px;
+}
+
+.category-card{
+    background:#fff;
+    padding:30px;
+    border-radius:12px;
+    text-align:center;
+    box-shadow:0 5px 15px rgba(0,0,0,0.05);
+    transition:.3s;
+}
+
+.category-card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 10px 25px rgba(0,0,0,0.1);
+}
+
+/* PRODUCTS */
+.products{
+    padding:60px 40px;
+}
+
+.products h2{
+    margin-bottom:30px;
+}
+
+.product-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+}
+
+.product-card{
+    background:#fff;
+    padding:20px;
+    border-radius:12px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.05);
+    transition:.3s;
+}
+
+.product-card img{
+    width:100%;
+    height:180px;
+    object-fit:cover;
+    border-radius:10px;
+}
+
+.product-card h4{
+    margin:15px 0 10px;
+}
+
+.price{
+    color:#00b894;
+    font-weight:600;
+}
+
+.product-card button{
+    margin-top:10px;
+    padding:8px 15px;
+    border:none;
+    background:#111827;
+    color:#fff;
+    border-radius:20px;
+    cursor:pointer;
+}
+
+.product-card:hover{
+    transform:translateY(-5px);
+}
+
+/* DEAL BANNER */
+.deal{
+    background:#111827;
+    color:#fff;
+    text-align:center;
+    padding:50px 20px;
+}
+
+.deal h2{
+    margin-bottom:15px;
+}
+
+/* FOOTER */
+footer{
+    background:#1f2937;
+    color:#ccc;
+    padding:40px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:20px;
+}
+
+footer h4{
+    margin-bottom:15px;
+    color:#fff;
+}
+
+footer a{
+    display:block;
+    text-decoration:none;
+    color:#ccc;
+    margin-bottom:8px;
+    font-size:14px;
+}
+
+footer a:hover{
+    color:#00e0ff;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+    .navbar{
+        flex-direction:column;
+    }
+    .search-bar{
+        margin:15px 0;
+        width:100%;
+    }
+    .hero h1{
+        font-size:32px;
+    }
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div class="logo">ShopSphere</div>
+    <div class="search-bar">
+        <input type="text" placeholder="Search for products...">
+        <button>Search</button>
+    </div>
+    <div class="nav-links">
+        <a href="accountdetails.html">Account</a>
+        <a href="order.html">Orders</a>
+        <a href="cart.html">Cart</a>
+    </div>
+</div>
+
+
+<!-- BACK BUTTON -->
+<a href="frontpage.html" class="back-btn">← Back</a>
+
+
+<!-- PRODUCTS -->
+<section class="products">
+    <h2> <a href="amazon2.html"></a> Beauty</h2>
+    <div class="product-grid">
+
+         <div class="product-card">
+            <img src="https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcTFe-RTt7-Jqls13qD0CCMN-4sswj4_1qHUNZ5SuZIO4Fx7IBREUIawCKd8aBy6mJ6BjYwZvux54AMV-gsn2qzCb8Yjq1rgefQB19uOrXoxCd98xlGm3bklmG3AKWueFVh7rgUyNQ&usqp=CAc">
+            <h4>Alovera Eye Mask</h4>
+            <div class="price">$9.99</div>
+            <button>Add to Cart</button>
+        </div>
+
+         <div class="product-card">
+            <img src="https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcTP1IqvsVzZ_RTJkThKtqOzOETbCi_Fatsz01apPwVvysEBNwoHaofpqJGZz33WEjatD07obr_y1hvnNyY4XJXIaH_CDROny0v913RS0hw0sG6k91SjFJMnDeEedmugZQ&usqp=CAc">
+            <h4>Folding Hair Dryer</h4>
+            <div class="price">$19.99</div>
+            <button>Add to Cart</button>
+        </div>
+
+
+         <div class="product-card">
+            <img src="https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcSb-Vv97lQ4GVReYf9Cr0KzRLGZp3tST9YCmPJ48Q_s9KQ3Sv8LL3Hf-Jm8ug7Lz0HwQpKmyQ8n9xgLk22utVK1tVTY4i0A3SgPgGTPOZ-dEE7i16vIFINg9ujWReTo&usqp=CAc">
+            <h4>Cosmetic Bag</h4>
+            <div class="price">$5.99</div>
+            <button>Add to Cart</button>
+        </div>
+
+
+         <div class="product-card">
+            <img src="https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcQiz9ah6deS76Nv0uzAJ2nWuGfbJ-314HlDuHRZOxAipOmDJhbVGz_zZlAqrSm372xJbc7gIP3TVYM1BIKf3JPtoVbRB6JSsdxHMXNlg2R-JlvnXooXUW-ZmVuTF1vVO2n4dCFXGaI&usqp=CAc">
+            <h4>Hair Wrap Towel</h4>
+            <div class="price">$7.99</div>
+            <button>Add to Cart</button>
+        </div>
+
+
+         <div class="product-card">
+            <img src="https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcTTTfBFZ10eC2wC_X3SH_ksW_bnoNQjBs8zO0Kq_Qp_0qygMC91uGnKoojluuMGIIz1GotufgjkOLMA_wC2xwBdaLZ4z9ZN-31Om1sWTkwhDBREDqYAjY7t2SH8-Q&usqp=CAc">
+            <h4>Hair Straitner</h4>
+            <div class="price">$11.99</div>
+            <button>Add to Cart link</button>
+        </div>
+
+
+         <div class="product-card">
+            <img src="https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcR6EcP_AMeVw2v2eh2noi1XBHtDwTCPpmlRV5bHA7VVVCtdJtU0M84GEReGZlREaxP8_ZvCx3cg4SuoAo60r9zl544PUPbVqrBKWN-ADMQZ&usqp=CAc">
+            <h4>Curling Iron</h4>
+            <div class="price">$6.99</div>
+            <button>Add to Cart</button>
+        </div>
+
+
+         <div class="product-card">
+            <img src="https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcQelWjd5F9x5tJa_2e7cbNLaIuiR6k8vWr0USFTHbP0nPHdsKQKX3t0925XlfJCEp33DQI8zqOPiAY1RjJWKZ3yhMJG3uk2pajXWjrpJXo&usqp=CAc">
+            <h4>Hair Comb</h4>
+            <div class="price">$11.99</div>
+            <button>Add to Cart</button>
+        </div>
+
+          <div class="product-card">
+            <img src="https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcRYx55x1IqdsXzyWgvjbTZ9kU3tXq06gxagrDh5mAyXFEtYWPFan0V-3aqAqI31vGYUopKYw82tSvIGyp2Ix9M6kqAZl355IaTTyNaHcRRYHrlzP2FCKRcrRA">
+            <h4>Eyeliner</h4>
+            <div class="price">$5.6</div>
+            <button>Add to Cart</button>
+        </div>
+
+          <div class="product-card">
+            <img src="https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcQZJIXrmMaN-Xe6TdnFOnMGz3XsIzXWcGvW99BxnZTHwKqNJ9uZdfbY4l0t65l7gmjH_psHAGOgOGo4-s5qoMCvy3O4Aw7z28LfPfU9Tcpt41RxapckLK1eAA">
+            <h4>Hand Mirror</h4>
+            <div class="price">$4.95</div>
+            <button>Add to Cart</button>
+        </div>
+
+          <div class="product-card">
+            <img src="https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcRiXrw6AETtSYHBwAj0ASqWBHwfdcDNl29LUWPmv7vOV7GvOlGIvpZOLft1Kl58kN1h7EZVvFU6VjCl9-sxmSHQKAHFxwBZje90gCxlt4AmanipP5daRoJJxA">
+            <h4>LipSticks</h4>
+            <div class="price">$10.99</div>
+            <button>Add to Cart</button>
+        </div>
+
+          <div class="product-card">
+            <img src="https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcQHMEnG-zI4zZj0ZUjiIwsRQc2qLOJTQkpVh1SLrv-nLN5_ECU4nhOYkPiwwmT7D4uhnDzlPaE_KP_RsCsU6tgR2LHhhN8HBl7XaeaHM_1dzJ-cubrnak2c">
+            <h4>Eye Shadow</h4>
+            <div class="price">$8.65</div>
+            <button>Add to Cart</button>
+        </div>
+
+          <div class="product-card">
+            <img src="https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcRL6XOgX3ocFmMGzPuIIcZWvxEFI8X6rfXwRNpTTl9yUZUrLlJImklKydz8EkrrfdHRD50OKa5-Vb1hiFcHKQKe2tXQ7aWljqmsowndr8qtuAxU3YvhwhBD">
+            <h4>Body Lotion</h4>
+            <div class="price">$12.73</div>
+            <button>Add to Cart</button>
+        </div>
+
+          <div class="product-card">
+            <img src="https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcTvOrZ4tP_GvNr4IjLp4CfiRb5HKy0eM2mffAWmj7M8eigiwYLCC2xcbxyPlYEboVz3OMdbL4GKbysAezMJWnv_9WazVTHQ4fDdZcosl6F2QHsqhtTs6zfI">
+            <h4>Hand Cream</h4>
+            <div class="price">$4.96</div>
+            <button>Add to Cart</button>
+        </div>
+
+          <div class="product-card">
+            <img src="https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcRY420mecm2dRxfNcYT3IygQLkk-5DsgUAVQJvzbq5gWhdDlRqWf6gqxMH0l1bopJxulh2LHmmh_IPW-7EIfkK7A5DPbCANBZ56eWZlVe82xQOqgl8z0lrldQ">
+            <h4>Lip Gloss</h4>
+            <div class="price">$6.87</div>
+            <button>Add to Cart</button>
+        </div>
+
+
+        </div>
+</section>
+
+<!-- DEAL SECTION -->
+<section class="deal">
+    <h2>🔥 Today’s Mega Deal</h2>
+    <p>Up to 50% OFF on selected electronics. Limited time offer!</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+   
+   <center> <div>
+        <h4>Support</h4>
+        <a href="help.html">Help Center</a>
+        <a href="return.html">Returns</a>
+        <a href="ship.html">Shipping</a>
+    </div></center>
+    
+</footer>
+
+</body>
+</html>

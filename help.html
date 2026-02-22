@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ShopShetty - Help Center</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+    color:white;
+}
+
+/* NAVBAR */
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 40px;
+    background:#111;
+}
+
+.logo{
+    font-size:22px;
+    font-weight:bold;
+    color:#00ff99;
+}
+
+.nav-links a{
+    color:white;
+    text-decoration:none;
+    margin-left:25px;
+}
+
+.nav-links a:hover{
+    color:#00ff99;
+}
+
+/* BACK BUTTON */
+.back-btn{
+    display:inline-block;
+    margin:20px 40px;
+    padding:8px 18px;
+    background:#00ff99;
+    color:black;
+    border-radius:20px;
+    text-decoration:none;
+    font-weight:600;
+}
+
+.back-btn:hover{
+    background:#00cc77;
+}
+
+/* TITLE */
+.page-title{
+    text-align:center;
+    padding:20px;
+}
+
+.page-title h1{
+    font-size:32px;
+}
+
+/* MAIN CONTAINER */
+.help-container{
+    padding:30px 40px 60px;
+    display:grid;
+    grid-template-columns:2fr 1fr;
+    gap:30px;
+}
+
+/* FAQ SECTION */
+.faq-section{
+    background:#1c1c1c;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.5);
+}
+
+.faq-item{
+    margin-bottom:20px;
+}
+
+.faq-item h3{
+    font-size:16px;
+    margin-bottom:8px;
+    color:#00ff99;
+}
+
+.faq-item p{
+    font-size:14px;
+    color:#ccc;
+}
+
+/* CONTACT FORM */
+.contact-section{
+    background:#1c1c1c;
+    padding:25px;
+    border-radius:20px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.5);
+    height:fit-content;
+}
+
+.contact-section h2{
+    margin-bottom:20px;
+}
+
+.form-group{
+    margin-bottom:15px;
+}
+
+.form-group label{
+    display:block;
+    margin-bottom:5px;
+    font-size:14px;
+    color:#bbb;
+}
+
+.form-group input,
+.form-group textarea{
+    width:100%;
+    padding:10px;
+    border:none;
+    border-radius:10px;
+    background:#2c2c2c;
+    color:white;
+}
+
+.form-group textarea{
+    resize:none;
+    height:100px;
+}
+
+.form-group input:focus,
+.form-group textarea:focus{
+    outline:2px solid #00ff99;
+}
+
+.submit-btn{
+    width:100%;
+    padding:10px;
+    background:#00ff99;
+    border:none;
+    border-radius:25px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.submit-btn:hover{
+    background:#00cc77;
+}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+    .help-container{
+        grid-template-columns:1fr;
+    }
+}
+
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div class="logo">ShopShetty</div>
+    <div class="nav-links">
+        <a href="frontpage.html">Home</a>
+        <a href="order.html">Orders</a>
+        <a href="cart.html">Cart</a>      
+    </div>
+</div>
+
+<!-- BACK BUTTON -->
+<a href="frontpage.html" class="back-btn">← Back to Home</a>
+
+<div class="page-title">
+    <h1>Help Center</h1>
+</div>
+
+<div class="help-container">
+
+    <!-- FAQ SECTION -->
+    <div class="faq-section">
+
+        <div class="faq-item">
+            <h3>How do I track my order?</h3>
+            <p>You can track your order from the Orders page.</p>
+        </div>
+
+        <div class="faq-item">
+            <h3>How can I cancel my order?</h3>
+            <p>If your order is not shipped yet, you can cancel it from the Orders section.</p>
+        </div>
+
+        <div class="faq-item">
+            <h3>What payment methods are accepted?</h3>
+            <p>We accept Credit Card, Debit Card, UPI, and Net Banking.</p>
+        </div>
+
+        <div class="faq-item">
+            <h3>How do I contact support?</h3>
+            <p>You can use the contact form on the right to send us a message.</p>
+        </div>
+
+    </div>
+
+    <!-- CONTACT SECTION -->
+    <div class="contact-section">
+        <h2>Contact Support</h2>
+
+        <form onsubmit="submitForm(event)">
+            <div class="form-group">
+                <label>Your Name</label>
+                <input type="text" required>
+            </div>
+
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" required>
+            </div>
+
+            <div class="form-group">
+                <label>Your Message</label>
+                <textarea required></textarea>
+            </div>
+
+            <button type="submit" class="submit-btn">Send Message</button>
+        </form>
+    </div>
+
+</div>
+
+<script>
+function submitForm(event){
+    event.preventDefault();
+    alert("Your message has been sent successfully!");
+}
+</script>
+
+</body>
+</html>

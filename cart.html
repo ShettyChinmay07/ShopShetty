@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ShopShetty - Cart</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+    color:white;
+}
+
+/* NAVBAR */
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 40px;
+    background:#111;
+}
+
+.logo{
+    font-size:22px;
+    font-weight:bold;
+    color:#00ff99;
+}
+
+.nav-links a{
+    color:white;
+    text-decoration:none;
+    margin-left:25px;
+    font-size:15px;
+}
+
+.nav-links a:hover{
+    color:#00ff99;
+}
+
+/* BACK BUTTON */
+.back-btn{
+    display:inline-block;
+    margin:20px 40px;
+    padding:8px 18px;
+    background:#00ff99;
+    color:black;
+    border-radius:20px;
+    text-decoration:none;
+    font-weight:600;
+}
+
+.back-btn:hover{
+    background:#00cc77;
+}
+
+/* PAGE TITLE */
+.page-title{
+    text-align:center;
+    padding:20px;
+}
+
+.page-title h1{
+    font-size:30px;
+}
+
+/* CART CONTAINER */
+.cart-container{
+    padding:20px 40px 60px;
+    display:grid;
+    grid-template-columns:2fr 1fr;
+    gap:30px;
+}
+
+/* CART ITEMS */
+.cart-items{
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+}
+
+.cart-card{
+    background:#1c1c1c;
+    border-radius:15px;
+    padding:20px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 8px 20px rgba(0,0,0,0.4);
+    transition:0.3s;
+}
+
+.cart-card:hover{
+    transform:translateY(-5px);
+}
+
+.product-info{
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.product-info img{
+    width:80px;
+    height:80px;
+    border-radius:10px;
+}
+
+.product-details h3{
+    font-size:16px;
+}
+
+.product-details p{
+    font-size:14px;
+    color:#bbb;
+}
+
+/* QUANTITY */
+.quantity{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.quantity button{
+    background:#00ff99;
+    border:none;
+    padding:5px 12px;
+    border-radius:8px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.quantity button:hover{
+    background:#00cc77;
+}
+
+.price{
+    font-size:18px;
+    font-weight:bold;
+}
+
+/* SUMMARY */
+.cart-summary{
+    background:#1c1c1c;
+    padding:25px;
+    border-radius:15px;
+    height:fit-content;
+    box-shadow:0 8px 20px rgba(0,0,0,0.4);
+}
+
+.cart-summary h2{
+    margin-bottom:20px;
+}
+
+.summary-row{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:15px;
+    font-size:15px;
+}
+
+.total{
+    font-size:20px;
+    font-weight:bold;
+    margin-top:15px;
+}
+
+.checkout-btn{
+    width:100%;
+    margin-top:20px;
+    padding:12px;
+    background:#00ff99;
+    border:none;
+    border-radius:25px;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.checkout-btn:hover{
+    background:#00cc77;
+}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+    .cart-container{
+        grid-template-columns:1fr;
+    }
+}
+
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div class="logo">ShopShetty</div>
+    <div class="nav-links">
+        <a href="frontpage.html">Home</a>
+        <a href="order.html">Orders</a>
+        
+    </div>
+</div>
+
+<!-- BACK BUTTON -->
+<a href="frontpage.html" class="back-btn">← Back</a>
+
+<!-- TITLE -->
+<div class="page-title">
+    <h1>My Cart</h1>
+</div>
+
+<!-- CART SECTION -->
+<div class="cart-container">
+
+    <!-- CART ITEMS -->
+    <div class="cart-items">
+
+        <!-- ITEM 1 -->
+        <div class="cart-card">
+            <div class="product-info">
+                <img src="https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcSYMZJbGYvTrJSlf_l9C1YwtwdigPgT7AdiAvQn3k6dsRYkHIG7c9l1Qjr7choBWlwaWdtHhHJCP1NhE8-IcZiZwADMCdRsHR-TN_bEicRyzYddYqi1YE8s_yctVLo4FFRM3OvpAAcD9WM&usqp=CAc" alt="">
+                <div class="product-details">
+                    <h3>Red satin slip</h3>
+                    <p>Fashion</p>
+                </div>
+            </div>
+
+          <div class="quantity">
+              <button>-</button>
+               <span>1</span>
+               <button>+</button>
+         </div>
+
+            <div class="price">$15.99</div>
+        </div>
+
+        <!-- ITEM 2 -->
+        <div class="cart-card">
+            <div class="product-info">
+                <img src="https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcS_3JXIGyc_XJ0ze4ZLCB7lqogbS873z7vazrjxrOW6BaIgAShKqm2hs2wGzsUEAscNcoWc3rit9SPfGEZEDgd6MTo0trU9qwYJWmb-s1wjg6MzWk7H0_qnWkCcfYG7wKB2Vmx4qlE&usqp=CAc" alt="">
+                <div class="product-details">
+                    <h3>Driving Set</h3>
+                    <p>Gaming</p>
+                </div>
+            </div>
+
+            <div class="quantity">
+                <button>-</button>
+                <span>1</span>
+                <button>+</button>
+            </div>
+
+            <div class="price">$90.99</div>
+        </div>
+
+          <!-- ITEM 3 -->
+        <div class="cart-card">
+            <div class="product-info">
+                <img src="https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcTTTfBFZ10eC2wC_X3SH_ksW_bnoNQjBs8zO0Kq_Qp_0qygMC91uGnKoojluuMGIIz1GotufgjkOLMA_wC2xwBdaLZ4z9ZN-31Om1sWTkwhDBREDqYAjY7t2SH8-Q&usqp=CAc" alt="">
+                <div class="product-details">
+                    <h3>Hair Straitner</h3>
+                    <p>Beauty</p>
+                </div>
+            </div>
+
+            <div class="quantity">
+                <button>-</button>
+                <span>1</span>
+                <button>+</button>
+            </div>
+
+            <div class="price">$11.99</div>
+        </div>
+
+
+    </div>
+
+    <!-- SUMMARY -->
+    <div class="cart-summary">
+        <h2>Order Summary</h2>
+
+        <div class="summary-row">
+            <span>Subtotal</span>
+            <span>$118.97</span>
+        </div>
+
+        <div class="summary-row">
+            <span>Shipping</span>
+            <span>$5</span>
+        </div>
+
+        <div class="summary-row total">
+            <span>Total</span>
+            <span>$123.97</span>
+        </div>
+        
+        <a href="payment.html"><button class="checkout-btn">Proceed to Checkout</button></a>
+    </div>
+
+</div>
+
+</body>
+</html>

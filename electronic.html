@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShopSphere - Next Gen Shopping</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins', sans-serif;
+}
+
+body{
+    background:#f4f6f9;
+    color:#111;
+}
+
+/* NAVBAR */
+.navbar{
+    position:sticky;
+    top:0;
+    width:100%;
+    background:#111827;
+    padding:15px 40px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    z-index:1000;
+}
+
+.logo{
+    font-size:26px;
+    font-weight:700;
+    color:#00e0ff;
+}
+
+.search-bar{
+    flex:1;
+    margin:0 40px;
+    display:flex;
+}
+
+.search-bar input{
+    width:100%;
+    padding:12px;
+    border:none;
+    outline:none;
+    border-radius:5px 0 0 5px;
+}
+
+.search-bar button{
+    padding:12px 20px;
+    border:none;
+    background:#00e0ff;
+    color:#111;
+    font-weight:600;
+    cursor:pointer;
+    border-radius:0 5px 5px 0;
+}
+
+.nav-links a{
+    color:#fff;
+    margin-left:20px;
+    text-decoration:none;
+    font-size:14px;
+}
+
+
+/* BACK BUTTON */
+.back-btn{
+    display:inline-block;
+    margin:20px 40px;
+    padding:8px 18px;
+    background:#00ff99;
+    color:black;
+    border-radius:20px;
+    text-decoration:none;
+    font-weight:600;
+}
+
+.back-btn:hover{
+    background:#00cc77;
+}
+
+/* HERO */
+.hero{
+    height:80vh;
+    background:linear-gradient(135deg,#111827,#1f2937,#00e0ff);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+    color:#fff;
+    text-align:center;
+}
+
+.hero h1{
+    font-size:48px;
+    margin-bottom:20px;
+}
+
+.hero p{
+    max-width:600px;
+    margin-bottom:30px;
+}
+
+.hero button{
+    padding:14px 35px;
+    background:#fff;
+    border:none;
+    border-radius:30px;
+    font-weight:600;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.hero button:hover{
+    background:#00e0ff;
+}
+
+/* CATEGORY SECTION */
+.categories{
+    padding:60px 40px;
+}
+
+.categories h2{
+    margin-bottom:30px;
+}
+
+.category-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:20px;
+}
+
+.category-card{
+    background:#fff;
+    padding:30px;
+    border-radius:12px;
+    text-align:center;
+    box-shadow:0 5px 15px rgba(0,0,0,0.05);
+    transition:.3s;
+}
+
+.category-card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 10px 25px rgba(0,0,0,0.1);
+}
+
+/* PRODUCTS */
+.products{
+    padding:60px 40px;
+}
+
+.products h2{
+    margin-bottom:30px;
+}
+
+.product-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+}
+
+.product-card{
+    background:#fff;
+    padding:20px;
+    border-radius:12px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.05);
+    transition:.3s;
+}
+
+.product-card img{
+    width:100%;
+    height:180px;
+    object-fit:cover;
+    border-radius:10px;
+}
+
+.product-card h4{
+    margin:15px 0 10px;
+}
+
+.price{
+    color:#00b894;
+    font-weight:600;
+}
+
+.product-card button{
+    margin-top:10px;
+    padding:8px 15px;
+    border:none;
+    background:#111827;
+    color:#fff;
+    border-radius:20px;
+    cursor:pointer;
+}
+
+.product-card:hover{
+    transform:translateY(-5px);
+}
+
+/* DEAL BANNER */
+.deal{
+    background:#111827;
+    color:#fff;
+    text-align:center;
+    padding:50px 20px;
+}
+
+.deal h2{
+    margin-bottom:15px;
+}
+
+/* FOOTER */
+footer{
+    background:#1f2937;
+    color:#ccc;
+    padding:40px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:20px;
+}
+
+footer h4{
+    margin-bottom:15px;
+    color:#fff;
+}
+
+footer a{
+    display:block;
+    text-decoration:none;
+    color:#ccc;
+    margin-bottom:8px;
+    font-size:14px;
+}
+
+footer a:hover{
+    color:#00e0ff;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+    .navbar{
+        flex-direction:column;
+    }
+    .search-bar{
+        margin:15px 0;
+        width:100%;
+    }
+    .hero h1{
+        font-size:32px;
+    }
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div class="logo">ShopSphere</div>
+    <div class="search-bar">
+        <input type="text" placeholder="Search for products...">
+        <button>Search</button>
+    </div>
+    <div class="nav-links">
+        <a href="accountdetails.html">Account</a>
+        <a href="order.html">Orders</a>
+        <a href="cart.html">Cart</a>
+    </div>
+</div>
+
+
+<!-- BACK BUTTON -->
+<a href="frontpage.html" class="back-btn">← Back</a>
+
+<!-- PRODUCTS -->
+<section class="products">
+    <h2> <a href="amazon2.html"></a> Electronics</h2>
+    <div class="product-grid">
+        <div class="product-card">
+            <img src="https://plus.unsplash.com/premium_photo-1679513691474-73102089c117?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NXx8d2lyZWxlc3MlMjBoZWFkcGhvbmVzfGVufDB8fDB8fHww">
+            <h4>Wireless Headphones</h4>
+            <div class="price">$89.99</div>
+            <button>Add to Cart</button>
+        </div>
+        <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1637160151663-a410315e4e75?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Nnx8c21hcnQlMjB3YXRjaHxlbnwwfHwwfHx8MA%3D%3D">
+            <h4>Smart Watch</h4>
+            <div class="price">$129.99</div>
+            <button>Add to Cart</button>
+        </div>
+        <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1580234797602-22c37b2a6230?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Nnx8Z2FtaW5nJTIwY29uc29sZXxlbnwwfHwwfHx8MA%3D%3D">
+            <h4>Gaming Console</h4>
+            <div class="price">$499.99</div>
+            <button>Add to Cart</button>
+        </div>
+        <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1541807084-5c52b6b3adef?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8N3x8bGFwdG9wfGVufDB8fDB8fHww">
+            <h4>Premium Laptop</h4>
+            <div class="price">$250.99</div>
+            <button>Add to Cart</button>
+        </div>
+
+         <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1543652711-77eeb35ae548?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8bHV4dXJ5JTIwc25lYWtlcnN8ZW58MHx8MHx8fDA%3D">
+            <h4>Luxury Sneakers</h4>
+            <div class="price">$149.99</div>
+            <button>Add to Cart</button>
+        </div>
+
+         <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1764746049934-69d8beed54b9?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTR8fGlwaG9uZSUyMDE3JTIwcHJvJTIwbWF4fGVufDB8fDB8fHww">
+            <h4>IPhone 17 Pro Max</h4>
+            <div class="price">$3999</div>
+            <button>Add to Cart</button>
+        </div>
+
+         <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1609519479841-5fd3b2884e17?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8Y2VpbGluZyUyMGZhbnxlbnwwfHwwfHx8MA%3D%3D">
+            <h4>Ceiling Fan</h4>
+            <div class="price">$19.99</div>
+            <button>Add to Cart</button>
+        </div>
+
+         <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1760901627502-4969155b3330?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Nnx8bGclMjB0dnxlbnwwfHwwfHx8MA%3D%3D">
+            <h4>LG Television</h4>
+            <div class="price">$129.99</div>
+            <button>Add to Cart</button>
+        </div>
+
+         <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1585206031650-9e9a7c87dcfe?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8c2VjdXJpdHklMjBjYW1lcmF8ZW58MHx8MHx8fDA%3D">
+            <h4>Security Camera</h4>
+            <div class="price">$159.99</div>
+            <button>Add to Cart</button>
+        </div>
+
+         <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1473968512647-3e447244af8f?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8ZHJvbmV8ZW58MHx8MHx8fDA%3D">
+            <h4>Drone</h4>
+            <div class="price">$189.99</div>
+            <button>Add to Cart</button>
+        </div>
+
+         <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1626806819282-2c1dc01a5e0c?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8d2FzaGluZyUyMG1hY2hpbmV8ZW58MHx8MHx8fDA%3D">
+            <h4>Washing Machine</h4>
+            <div class="price">$129.99</div>
+            <button>Add to Cart</button>
+        </div>
+
+         <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1721613877687-c9099b698faa?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8cmVmcmlnZXJhdG9yfGVufDB8fDB8fHww">
+            <h4>Refrigerator</h4>
+            <div class="price">$249.99</div>
+            <button>Add to Cart</button>
+        </div>
+
+         <div class="product-card">
+            <img src="data:image/jpeg;base64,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">
+            <h4>Water Heater</h4>
+            <div class="price">$89.99</div>
+            <button>Add to Cart</button>
+        </div>
+
+         <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1535016120720-40c646be5580?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8cHJvamVjdG9yfGVufDB8fDB8fHww">
+            <h4>Projector</h4>
+            <div class="price">$59.99</div>
+            <button>Add to Cart</button>
+        </div>
+
+        
+    </div>
+</section>
+
+<!-- DEAL SECTION -->
+<section class="deal">
+    <h2>🔥 Today’s Mega Deal</h2>
+    <p>Up to 50% OFF on selected electronics. Limited time offer!</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+   
+   <center> <div>
+        <h4>Support</h4>
+        <a href="help.html">Help Center</a>
+        <a href="return.html">Returns</a>
+        <a href="ship.html">Shipping</a>
+    </div></center>
+    
+</footer>
+
+
+</body>
+</html>

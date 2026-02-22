@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>ShopShetty - My Orders</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body{
+            background: #0f2027;
+            background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+            color:white;
+        }
+
+        /* NAVBAR */
+        .navbar{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            padding:15px 40px;
+            background:#111;
+        }
+
+        .logo{
+            font-size:22px;
+            font-weight:bold;
+            color:#00ff99;
+        }
+
+        .nav-links a{
+            color:white;
+            text-decoration:none;
+            margin-left:25px;
+            font-size:15px;
+        }
+
+        .nav-links a:hover{
+            color:#00ff99;
+        }
+
+        /* PAGE TITLE */
+        .page-title{
+            text-align:center;
+            padding:40px 20px;
+        }
+
+        .page-title h1{
+            font-size:32px;
+            margin-bottom:10px;
+        }
+
+        .page-title p{
+            color:#ccc;
+        }
+
+        /* BACK BUTTON */
+        .back-btn{
+            display:inline-block;
+            margin:20px 40px;
+            padding:8px 18px;
+            background:#00ff99;
+            color:black;
+            border-radius:20px;
+            text-decoration:none;
+            font-weight:600;
+        }
+
+        .back-btn:hover{
+            background:#00cc77;
+        }
+
+        /* ORDER CONTAINER */
+        .orders-container{
+            padding:20px 40px 60px;
+            display:grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px,1fr));
+            gap:25px;
+        }
+
+        /* ORDER CARD */
+        .order-card{
+            background:#1c1c1c;
+            border-radius:15px;
+            padding:20px;
+            box-shadow:0 8px 20px rgba(0,0,0,0.4);
+            transition:0.3s;
+        }
+
+        .order-card:hover{
+            transform:translateY(-5px);
+        }
+
+        .order-header{
+            display:flex;
+            justify-content:space-between;
+            margin-bottom:15px;
+            font-size:14px;
+            color:#aaa;
+        }
+
+        .order-product{
+            display:flex;
+            align-items:center;
+            gap:15px;
+            margin-bottom:15px;
+        }
+
+        .order-product img{
+            width:70px;
+            height:70px;
+            border-radius:10px;
+        }
+
+        .product-info h3{
+            font-size:16px;
+        }
+
+        .product-info p{
+            font-size:14px;
+            color:#bbb;
+        }
+
+        .status{
+            padding:6px 12px;
+            border-radius:20px;
+            font-size:12px;
+            font-weight:bold;
+        }
+
+        .delivered{
+            background:#00ff99;
+            color:black;
+        }
+
+        .shipped{
+            background:orange;
+            color:black;
+        }
+
+        .cancelled{
+            background:red;
+            color:white;
+        }
+
+        .order-footer{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            margin-top:10px;
+        }
+
+        .price{
+            font-size:18px;
+            font-weight:bold;
+        }
+
+        .view-btn{
+            padding:6px 14px;
+            border:none;
+            background:#00ff99;
+            border-radius:20px;
+            cursor:pointer;
+            font-weight:600;
+        }
+
+        .view-btn:hover{
+            background:#00cc77;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <div class="navbar">
+        <div class="logo">ShopShetty</div>
+        <div class="nav-links">
+            <a href="frontpage.html">Home</a>
+            <a href="cart.html">Cart</a>
+        </div>
+    </div>
+
+    <!-- BACK BUTTON -->
+    <a href="frontpage.html" class="back-btn">← Back</a>
+
+    <!-- PAGE TITLE -->
+    <div class="page-title">
+        <h1>My Orders</h1>
+        <p>Track and manage all your purchases here</p>
+    </div>
+
+    <!-- ORDERS -->
+    <div class="orders-container">
+
+        <!-- ORDER 1 -->
+        <div class="order-card">
+            <div class="order-header">
+                <span>Order #SH123</span>
+                <span>12 Feb 2026</span>
+            </div>
+
+            <div class="order-product">
+                <img src="https://plus.unsplash.com/premium_photo-1679513691474-73102089c117?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NXx8d2lyZWxlc3MlMjBoZWFkcGhvbmVzfGVufDB8fDB8fHww" alt="">
+                <div class="product-info">
+                    <h3>Wireless Headphones</h3>
+                    <p>Electronics</p>
+                </div>
+            </div>
+
+            <div class="order-footer">
+                <span class="price">$89.99</span>
+                <span class="status delivered">Delivered</span>
+            </div>
+        </div>
+
+        <!-- ORDER 2 -->
+        <div class="order-card">
+            <div class="order-header">
+                <span>Order #SH1234</span>
+                <span>10 Feb 2026</span>
+            </div>
+
+            <div class="order-product">
+                <img src="https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcTEkz6g-vfWiRbomxrVcIksG_iv1-VXAqTseBlryQprlZlA8dXijr4Ri0qrSz1rqC8KvZnG4740btTuwTRVDO_2Jh2og94kJCRzLvZvZtihrlW6Fo6zW80VcLcRyF36t_4SH7knsw&usqp=CAc" alt="">
+                <div class="product-info">
+                    <h3>Modern Sofa</h3>
+                    <p>Home & Living</p>
+                </div>
+            </div>
+
+            <div class="order-footer">
+                <span class="price">$299.9</span>
+                <span class="status shipped">Shipped</span>
+            </div>
+        </div>
+
+        <!-- ORDER 3 -->
+        <div class="order-card">
+            <div class="order-header">
+                <span>Order #SH12345</span>
+                <span>08 Feb 2026</span>
+            </div>
+
+            <div class="order-product">
+                <img src="https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcT8DE8eyGArHidv_jAaR8D4_eAlegpLQv6MJfa4CQaI8uxgVNoYXJEFyljdI4OWPoygxpwWfobA9HUvIOBsqBTb4dbrT9EeygFK327k1fY9e6L8u5HpefCLaV5JLaN8dQagqZQN8g&usqp=CAc" alt="">
+                <div class="product-info">
+                    <h3>Gaming Console</h3>
+                    <p>Gaming</p>
+                </div>
+            </div>
+
+            <div class="order-footer">
+                <span class="price">$25.99</span>
+                <span class="status cancelled">Cancelled</span>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>
